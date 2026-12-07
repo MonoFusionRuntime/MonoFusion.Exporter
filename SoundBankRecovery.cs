@@ -61,7 +61,7 @@ namespace MonoFusion.Exporter
         {
             BinaryWriter data = new BinaryWriter(new MemoryStream());
             data.Write((short)Items.Length);
-            data.Write((short)Items.Max(x => x.handle));
+            data.Write((short)(Items.Length > 0 ? Items.Max(x => x.handle) : 0));
             foreach (SoundBankItem item in Items)
             {
                 data.Write((ushort)item.handle);
