@@ -89,14 +89,16 @@ namespace MonoFusion.Exporter
 				CreateParameter("config", ""),
 				CreateParameter("profile", "Reach"),
 				CreateParameter("compress", _compress.ToString()),
-				"",
-				CreateHeaderComment("References"),
-				"",
-				CreateParameter("reference", "../MonoFusion.BinaryImporter.dll"),
 			];
 
-			foreach (string reference in _references)
-				output.Add(CreateParameter("reference", reference));
+			if (_references.Count > 0)
+            {
+                output.Add("");
+                output.Add(CreateHeaderComment("References"));
+				foreach (string reference in _references)
+						output.Add(CreateParameter("reference", reference));
+                output.Add("");
+            }
 
 			output.AddRange(
 			[
@@ -251,13 +253,12 @@ namespace MonoFusion.Exporter
 		{
 			List<string> output = [CreateContentHeader(filePath)];
 			string ext = Path.GetExtension(filePath);
+			string compileMode = "build";
 			switch (type)
 			{
 				case Type.Binary:
-					output.Add(CreateParameter("importer", "BinaryImporter"));
-					output.Add(CreateParameter("processor", "BinaryProcessor"));
-					output.Add(CreateProcessorParam("RuntimeAssembly", "MONOFUSION_ASSEMBLY"));
-					break;
+					compileMode = "copy";
+                    break;
 				case Type.Font:
 					output.Add(CreateParameter("importer", "FontDescriptionImporter"));
 					output.Add(CreateParameter("processor", "FontDescriptionProcessor"));
@@ -294,7 +295,7 @@ namespace MonoFusion.Exporter
 					output.Add(CreateProcessorParam("DebugMode", "Auto"));
 					break;
 			}
-			output.Add(CreateParameter("build", filePath));
+			output.Add(CreateParameter(compileMode, filePath));
 			output.Add("");
 			return output;
 		}
