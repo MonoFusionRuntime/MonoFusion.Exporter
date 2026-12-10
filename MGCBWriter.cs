@@ -87,7 +87,7 @@ namespace MonoFusion.Exporter
 				CreateParameter("intermediateDir", "obj/$(Platform)"),
 				CreateParameter("platform", _platform),
 				CreateParameter("config", ""),
-				CreateParameter("profile", "Reach"),
+				CreateParameter("profile", "HiDef"),
 				CreateParameter("compress", _compress.ToString()),
 			];
 
